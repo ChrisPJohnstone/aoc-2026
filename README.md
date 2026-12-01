@@ -1,19 +1,14 @@
-# Go Template
+# Advent Of Code 2026
 
-A template repo for go projects.
+My solutions for [Advent Of Code](https://adventofcode.com/) 2026
 
-Includes
-
-- Github settings [probot/settings](https://probot.github.io/apps/settings/) automatically match [.github/settings.yml](.github/settings.yml)
-- Workflows for testing & linting go code
-- [Release Please](https://github.com/googleapis/release-please) workflow for versioning & tagging.
-- [`CONTRIBUTING.md`](./CONTRIBUTING.md) with development instructions
-- [`Makefile`](./Makefile) handles
-  - Compilation & clean up
-  - Install & uninstall
-  - Running linter locally using a container engine
-
-## Pre-Requisite
-
-- Requires [probot/settings](https://probot.github.io/apps/settings/) app installed on your account
-- Requires a PAT token in repo secrets for [Release Please](https://github.com/googleapis/release-please)
+- A seperate dir for each day & part `day-nn/part-n` e.g [day-nn/part-n](./day-01/part-1/)
+- [day-00](./day-00/) Is just a template for me to copy when starting new days
+- Each day will have a [Makefile](./Makefile) for compling the binary
+- The binary will take a file with problem data as a positional arg
+- Example usage
+  ```sh
+  cd day-01/part-1
+  make
+  ./aoc example.txt
+  ```
