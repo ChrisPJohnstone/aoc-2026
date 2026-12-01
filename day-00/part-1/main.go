@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"strings"
 )
 
 func main() {
@@ -16,9 +17,9 @@ func main() {
 		err := errors.New("multiple arguments provided, only one supported")
 		panic(err)
 	}
-	data, err := os.ReadFile(os.Args[1])
+	data, err := readData(os.Args[1])
 	if err != nil {
 		panic(err)
 	}
-	fmt.Printf("%s", string(data))
+	fmt.Printf("%v\n", strings.Join(data, "\n"))
 }
