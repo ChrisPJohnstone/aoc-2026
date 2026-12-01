@@ -1,16 +1,11 @@
-BINARY           ?= aoc
-CONTAINER_ENGINE ?= podman
+.PHONY: all clean
 
-.PHONY: clean lint
-
-$(BINARY): $(shell find . -type f -name '*.go')
-	go build -o $(BINARY) .
+all:
+	for dir in day-*/part-*/; do \
+		make -C "$${dir}"; \
+	done
 
 clean:
-	rm -f $(BINARY)
-	go clean
-
-lint:
-	$(CONTAINER_ENGINE) run --rm -v "$(PWD):/app:Z" -w /app \
-		docker.io/golangci/golangci-lint:v2.14.0 \
-		golangci-lint run
+	for dir in day-*/part-*/; do \
+		make -C "$${dir}" clean; \
+	done
