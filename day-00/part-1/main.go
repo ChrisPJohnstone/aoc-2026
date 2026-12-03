@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 	"os"
-	"strings"
 )
 
 func main() {
@@ -21,5 +20,5 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	fmt.Printf("%v\n", strings.Join(data, "\n"))
+	fmt.Printf("%v\n", data)
 }
