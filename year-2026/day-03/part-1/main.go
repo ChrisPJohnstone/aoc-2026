@@ -59,8 +59,8 @@ func main() {
 	maxX := len(forest)
 	maxY := len(forest[0])
 	trees := []pos{}
-	for x, line := range forest {
-		for y, char := range line {
+	for y, line := range forest {
+		for x, char := range line {
 			if char != treeChar {
 				continue
 			}
